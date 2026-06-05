@@ -1,0 +1,370 @@
+/* ================= HERO SECTION ================= */
+
+.cibil-hero {
+  background: radial-gradient(circle at 30% 30%, rgba(245,86,20,0.12), transparent 60%),
+              radial-gradient(circle at 70% 70%, rgba(17,50,245,0.12), transparent 60%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  font-family: "Montserrat", sans-serif;
+  padding: 2rem 5%;
+  position: relative;
+  color: #0F172A; /* Changed from white to dark slate */
+}
+
+.cibil-container {
+  width: 100%;
+  max-width: 75rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5rem;
+}
+
+.cibil-left {
+  flex: 1;
+}
+
+/* ================= HEADING ================= */
+
+.cibil-left h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 2rem;
+  color: #0F172A; /* Solid dark text, removed gradient */
+}
+
+.cibil-left h1 span {
+  font-weight: 700;
+}
+
+/* ================= TRUST TEXT ================= */
+
+.cibil-trust {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+  color: #0F172A;
+  opacity: 0.8;
+}
+
+/* ================= FORM (GLASS EFFECT) ================= */
+
+.cibil-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  max-width: 26rem;
+  width: 100%;
+
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  padding: 2rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ================= INPUTS ================= */
+
+.cibil-form input {
+  padding: 1rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  font-size: 1rem;
+  width: 100%;
+  background: white;
+  color: #0F172A;
+  transition: all 0.25s ease;
+}
+
+.cibil-form input::placeholder {
+  color: #64748b;
+}
+
+.cibil-form input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  outline: none;
+}
+
+/* ================= PREMIUM CHECKBOX ================= */
+
+.cibil-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  line-height: 1.5;
+  color: #0F172A;
+  margin-top: 1rem;
+}
+
+/* Custom checkbox */
+.cibil-terms input[type="checkbox"] {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid #64748b;
+  background: white;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.cibil-terms input[type="checkbox"]:hover {
+  border-color: #22c55e;
+}
+
+.cibil-terms input[type="checkbox"]:checked {
+  background-color: #22c55e;
+  border-color: #22c55e;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
+}
+
+.cibil-terms input[type="checkbox"]:checked::after {
+  content: "✔";
+  color: white;
+  font-size: 14px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+}
+
+.cibil-terms span {
+  flex: 1;
+}
+
+.cibil-terms b {
+  font-weight: 600;
+  color: #0F172A;
+}
+
+/* ================= BUTTON ================= */
+
+.primary-btn {
+  width: 100%;
+  height: 3.2rem;
+  border-radius: 0.8rem;
+  border: none;
+  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.primary-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+}
+
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ================= OTP UI ================= */
+
+.otp-box-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.otp-box {
+  width: 52px;
+  height: 56px;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+  border-radius: 14px;
+  border: 1.5px solid rgba(0, 0, 0, 0.2);
+  background: white;
+  color: #0F172A;
+  transition: all 0.2s ease;
+}
+
+.otp-box:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+  outline: none;
+}
+
+/* ================= RESEND OTP ================= */
+
+.resend-otp {
+  font-weight: 600;
+  cursor: pointer;
+  color: #2563eb;
+  font-size: 0.9rem;
+  margin-top: 0.6rem;
+  align-self: flex-end;
+}
+
+.resend-otp:hover {
+  text-decoration: underline;
+}
+
+/* ================= OTP INFO ================= */
+
+.otp-info {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: #0F172A;
+}
+
+.edit-number {
+  margin-left: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #2563eb;
+}
+
+.edit-number:hover {
+  text-decoration: underline;
+}
+
+/* ================= RIGHT IMAGE ================= */
+
+.cibil-right img {
+  width: 100%;
+  max-width: 30rem;
+  border-radius: 24px;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+}
+
+/* ================= OVERLAY ================= */
+
+.otp-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 20, 40, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* ================= SPINNER ================= */
+
+.smart-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-top: 4px solid #60a5fa;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+/* ================= SUCCESS VERIFIED UI ================= */
+
+.success-check {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  box-shadow: 0 0 25px rgba(34, 197, 94, 0.6);
+  animation: popIn 0.4s ease forwards;
+  font-size: 30px;
+}
+
+/* ================= WAITLIST CARD ================= */
+
+.waitlist-card {
+  max-width: 420px;
+  padding: 2.8rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  text-align: center;
+  animation: fadeUp 0.6s ease forwards;
+  color: #0F172A;
+}
+
+.waitlist-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  margin: 0 auto 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  background: linear-gradient(135deg, #11C1F5, #1132F5);
+  box-shadow: 0 10px 35px rgba(17,193,245,0.5);
+}
+
+.waitlist-card h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  color: #0F172A;
+}
+
+.waitlist-card p {
+  color: #334155;
+  margin-bottom: 1rem;
+}
+
+.waitlist-mobile {
+  font-weight: 600;
+  color: #11C1F5;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 992px) {
+  .cibil-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 3rem;
+  }
+  .cibil-form {
+    margin: 0 auto;
+  }
+  .otp-box-container {
+    justify-content: center;
+  }
+}

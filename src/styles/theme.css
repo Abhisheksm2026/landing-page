@@ -1,0 +1,19 @@
+/* =================================
+   LANDING PAGE THEME
+================================= */
+
+.landing-page {
+  --bg-color: transparent;
+  --text-color: #0F172A;
+
+  background: transparent;
+  color: var(--text-color);
+  position: relative;
+  overflow-x: hidden;
+
+  /* Removed: isolation: isolate — was trapping header z-index inside .landing-page */
+}
+
+.landing-page * {
+  backface-visibility: hidden;
+}

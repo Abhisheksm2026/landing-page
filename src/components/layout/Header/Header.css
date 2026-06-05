@@ -1,0 +1,267 @@
+/* ========================= */
+/* GLOBAL RESET              */
+/* ========================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* ========================= */
+/* HEADER                    */
+/* ========================= */
+.header {
+  height: 5.5rem;
+  width: 100%;
+  padding: 0 clamp(1rem, 5vw, 6%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  /* Glass effect — explicit rgba, NOT var(--card-bg) which is undefined */
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  /* High enough to always beat section stacking contexts */
+  z-index: 99999;
+
+  border-bottom: 1px solid rgba(200, 210, 255, 0.35);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+body {
+  padding-top: 5.5rem;
+}
+
+/* ========================= */
+/* LOGO                      */
+/* ========================= */
+.header-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header-logo img {
+  width: clamp(8rem, 12vw, 12rem);
+  height: auto;
+  display: block;
+}
+
+/* ========================= */
+/* RIGHT SECTION             */
+/* ========================= */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+/* ========================= */
+/* NAV TABS (desktop)        */
+/* ========================= */
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 1.8vw, 2rem);
+  flex-wrap: nowrap;
+}
+
+.header-nav a {
+  position: relative;
+  text-decoration: none;
+  color: #1e293b;             /* explicit — var(--text-color) works but accent was missing */
+  font-weight: 500;
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  white-space: nowrap;
+  padding-bottom: 4px;
+  transition: color 0.3s ease;
+}
+
+.header-nav a:hover {
+  color: #3d5cff;             /* explicit — var(--accent-color) was never defined */
+}
+
+.header-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: #3d5cff;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.header-nav a:hover::after {
+  width: 100%;
+}
+
+.active-link {
+  color: #3d5cff !important;
+  font-weight: 600;
+}
+
+.active-link::after {
+  width: 100% !important;
+}
+
+/* ========================= */
+/* HAMBURGER                 */
+/* ========================= */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  z-index: 100100;
+}
+
+.hamburger span {
+  width: 1.9rem;
+  height: 0.18rem;
+  background: #1e293b;
+  border-radius: 4px;
+  transition: all 0.4s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ========================= */
+/* MEDIUM SCREENS            */
+/* ========================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .header-nav {
+    gap: 1rem;
+  }
+
+  .header-nav a {
+    font-size: 0.85rem;
+  }
+
+  .header-right {
+    gap: 0.75rem;
+  }
+}
+
+/* ========================= */
+/* MOBILE                    */
+/* ========================= */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .header-nav {
+    position: fixed;
+    top: 5.5rem;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 5.5rem);
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    transform: translateY(-20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    z-index: 100050;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .header-nav.active {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .header-nav a {
+    font-size: 1.3rem;
+    white-space: normal;
+    color: #0f172a;
+  }
+
+  .header-nav a::after {
+    display: none;
+  }
+}
+
+/* ========================= */
+/* SMALL MOBILE              */
+/* ========================= */
+@media (max-width: 480px) {
+  .header {
+    height: 5rem;
+  }
+
+  body {
+    padding-top: 5rem;
+  }
+
+  .header-logo img {
+    width: clamp(7rem, 25vw, 9rem);
+  }
+
+  .header-nav {
+    top: 5rem;
+    height: calc(100vh - 5rem);
+  }
+}
+
+/* ========================= */
+/* EXTRA SMALL MOBILE        */
+/* ========================= */
+@media (max-width: 30rem) {
+  .header {
+    height: 4.5rem;
+  }
+
+  body {
+    padding-top: 4.5rem;
+  }
+
+  .header-logo img {
+    width: clamp(6rem, 20vw, 7rem);
+  }
+
+  .header-nav {
+    top: 4.5rem;
+    height: calc(100vh - 4.5rem);
+  }
+}

@@ -1,0 +1,147 @@
+/* =================================
+   GLOBAL LIGHT THEME
+================================= */
+
+:root {
+  --text-color: #0F172A;
+  --accent-color: #3d5cff;      /* was missing — caused invisible hover/active states */
+  --card-bg: rgba(255, 255, 255, 0.80);  /* was missing — caused transparent header */
+  --border-color: rgba(200, 210, 255, 0.35); /* was missing — caused invisible border */
+}
+
+html,
+body {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* =================================
+   BODY BACKGROUND
+================================= */
+
+body {
+  background:
+    radial-gradient(
+      circle at 20% 25%,
+      rgba(245, 86, 20, 0.06) 0%,
+      rgba(245, 86, 20, 0.02) 30%,
+      transparent 65%
+    ),
+    radial-gradient(
+      circle at 80% 75%,
+      rgba(17, 50, 245, 0.06) 0%,
+      rgba(17, 50, 245, 0.02) 30%,
+      transparent 70%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 255, 255, 0.5),
+      transparent 70%
+    ),
+    linear-gradient(
+      165deg,
+      #EEF1FF 0%,
+      #F7F8FF 50%,
+      #EEF1FF 100%
+    );
+
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: var(--text-color);
+  transition: background 0.35s ease, color 0.3s ease;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+
+  /* Removed: position: relative — was creating stacking context that trapped header z-index */
+}
+
+/* =================================
+   GRID OVERLAY
+================================= */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+  z-index: 0;   /* was -1, raised so it doesn't interfere with stacking */
+}
+
+/* =================================
+   AURORA GLOW
+================================= */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  background:
+    radial-gradient(
+      circle at 30% 30%,
+      rgba(245, 86, 20, 0.05),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 70% 70%,
+      rgba(17, 50, 245, 0.05),
+      transparent 60%
+    );
+  filter: blur(70px);
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =================================
+   TEXT
+================================= */
+
+h1, h2, h3, h4, h5, h6,
+p, span, a, li, button,
+label, input, textarea {
+  color: inherit;
+}
+
+/* =================================
+   PERFORMANCE
+================================= */
+
+section {
+  /* Removed: contain: layout paint — was creating stacking context on every section */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+section,
+div,
+img {
+  backface-visibility: hidden;
+  /* Removed: transform: translateZ(0) — was creating stacking contexts on every element */
+}
+
+/* =================================
+   MOBILE OPTIMIZATION
+================================= */
+
+@media (max-width: 768px) {
+  body::after {
+    filter: blur(45px);
+  }
+
+  body::before {
+    background-size: 60px 60px;
+  }
+}

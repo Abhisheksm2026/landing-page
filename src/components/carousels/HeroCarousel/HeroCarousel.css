@@ -1,0 +1,130 @@
+/* =========================
+   SWIPER WRAPPER
+========================= */
+.hero-swiper {
+  max-width: 75rem; /* 1200px */
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* =========================
+   SLIDE LAYOUT
+========================= */
+.hero-slide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  padding: 5rem 5%;
+  background: transparent;
+}
+
+/* =========================
+   LEFT TEXT COLUMN
+========================= */
+.hero-text {
+  max-width: 32.5rem;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.125rem;
+  color: #ffffff; /* ✅ changed from #21277e40 */
+  margin-bottom: 1rem;
+}
+
+.hero-text h2 {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  color: #ffffff;
+  margin-bottom: 1.25rem;
+}
+
+.hero-text p {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  color: #ffffff;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+/* =========================
+   CTA BUTTON
+========================= */
+.hero-btn {
+  padding: 0.75rem 1.25rem;
+  background: #ffffff;
+  color: #374585;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  width: fit-content;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-btn:hover {
+  transform: translateY(-0.125rem);
+  box-shadow: 0 0.5rem 1.25rem #5c67ff26;
+}
+
+/* =========================
+   RIGHT IMAGE COLUMN
+========================= */
+.hero-image {
+  width: 26.25rem;
+  max-width: 100%;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transform: translateY(-0.625rem);
+  filter: drop-shadow(0 1.875rem 2.5rem #5c67ff26);
+}
+
+/* =========================
+   TABLET BREAKPOINT
+========================= */
+@media (max-width: 64rem) {
+  .hero-slide {
+    padding: 4rem 5%;
+    gap: 2.5rem;
+  }
+
+  .hero-image {
+    width: 22.5rem;
+  }
+}
+
+/* =========================
+   MOBILE BREAKPOINT
+========================= */
+@media (max-width: 48rem) {
+  .hero-slide {
+    flex-direction: column;
+    text-align: center;
+    padding: 3rem 6%;
+  }
+
+  .hero-text {
+    max-width: 100%;
+  }
+
+  .hero-btn {
+    margin-inline: auto;
+  }
+
+  .hero-image {
+    width: 17.5rem;
+    margin-top: 2rem;
+  }
+}

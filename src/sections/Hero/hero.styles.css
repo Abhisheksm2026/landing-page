@@ -1,0 +1,114 @@
+/* =====================================================
+   HERO – Core Structural Styles (Layout, Typography, Responsive)
+===================================================== */
+
+.hero {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 6vw, 6rem) 6%;
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+  text-align: center;
+  position: relative;
+}
+
+.hero-wrapper {
+  width: 100%;
+  max-width: 1400px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-left {
+  width: 100%;
+  text-align: left;
+}
+
+.hero-right {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-slide {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 500px;
+}
+
+.hero-slide h1 {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0f172a;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.hero-slide p {
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  color: #334155;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.word {
+  display: inline-block;
+  font-weight: normal;
+  transition: color 0.35s ease;
+}
+
+.highlight-word {
+  font-weight: 700;
+}
+
+.hero-btn {
+  margin-top: 1rem;
+  padding: clamp(0.8rem, 1vw, 1rem) clamp(2rem, 3vw, 2.6rem);
+  border-radius: 2rem;
+  border: none;
+  background: linear-gradient(135deg, #1976D2 10%, #001329 50%, #1976D2 30%, #001329 10%);
+  background-size: 200% 200%;
+  color: #fff;
+  cursor: pointer;
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  transition: all 0.35s ease;
+  white-space: nowrap;
+  width: fit-content;
+}
+
+.hero-btn:hover {
+  background-position: right center;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(99,102,241,0.25), 0 0 30px rgba(59,130,246,0.25);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .hero-wrapper {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .hero-right {
+    justify-content: center;
+  }
+  .hero-slide h1, .hero-slide p {
+    text-align: center;
+  }
+  .hero-btn {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (max-width: 768px) {
+  .hero { padding: 4rem 5%; }
+  .hero-slide h1 { font-size: 1.8rem; }
+  .hero-slide p { font-size: 0.95rem; }
+}

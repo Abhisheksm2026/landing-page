@@ -1,0 +1,14 @@
+.hero-spline {
+  position: absolute;  /* was: fixed — fixed covers the whole viewport including header */
+  inset: 0;
+  width: 100%;
+  height: 100%;        /* was: 100vh — let the parent section define the height */
+  z-index: 0;          /* sits at base of hero stacking context */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-spline canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
